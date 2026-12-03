@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amora Shop — каталог одежды</title>
+<meta name="description" content="Каталог одежды с доставкой от 1 единицы. Заказ в Telegram.">
+<meta name="theme-color" content="#111318">
+<link rel="icon" type="image/svg+xml" href="media/logo.svg">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#101010;--surface:#1a1a1a;--surface2:#242424;--text:#f4f1eb;--muted:#a9a59e;--accent:#5d83ff;--accent2:#9db1ff;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;background:var(--accent)}
+.topbar{position:sticky;top:0;z-index:50;background:#101010ed;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.topbar .inner{max-width:1120px;margin:auto;display:flex;align-items:center;gap:14px;padding:11px 20px}
+.logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid #f4f1eb88}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.3px}.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.nav{margin-left:auto;display:flex;gap:20px}.nav a{color:var(--muted);text-decoration:none;font-size:14px}.nav a:hover{color:var(--text)}
+.tgbtn{background:var(--text);color:#111;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.tgbtn:hover{background:var(--accent2)}
+.hero{position:relative;max-width:1120px;margin:auto;padding:90px 20px 70px;text-align:center;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.16;pointer-events:none;animation:float 10s ease-in-out infinite}
+.orb.a{width:340px;height:340px;background:var(--accent);top:-70px;left:-60px}.orb.b{width:270px;height:270px;background:var(--accent2);top:30px;right:-40px;animation-delay:-4s}
+@keyframes float{50%{transform:translate(30px,-30px) scale(1.12)}}
+.badge-hero{display:inline-block;padding:8px 16px;border:1px solid #d16b8f55;border-radius:999px;color:var(--accent2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:#d16b8f0d}
+.hero h1{font-size:clamp(38px,6.4vw,68px);line-height:1.02;letter-spacing:-2.4px;margin:22px 0 16px}
+.hero h1 em{font-style:normal;color:var(--accent2)}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto 30px;font-size:17px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:14px;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--text);color:#111;box-shadow:none}
+.btn.ghost{background:var(--surface);border:1px solid #ffffff1c;color:var(--text)}
+.stats{display:flex;gap:40px;justify-content:center;margin-top:48px;flex-wrap:wrap}
+.stat b{display:block;font-size:26px;letter-spacing:-1px}.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.marquee{overflow:hidden;border-block:1px solid #ffffff0d;background:#14161c}
+.marquee div{display:flex;gap:36px;white-space:nowrap;padding:13px 0;animation:scroll 32s linear infinite;color:#b9bdc8;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.wrap{max-width:1120px;margin:auto;padding:64px 20px}
+.sec-title{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.sec-title h2{margin:0;font-size:32px;letter-spacing:-1px}.sec-title p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid #ffffff14;border-radius:12px;padding:11px 14px;min-width:250px}.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #d16b8f22}
+.search input{background:none;border:0;outline:0;color:var(--text);width:100%;font:inherit}.search span{color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{background:var(--surface);color:var(--muted);border:1px solid #ffffff12;border-radius:999px;padding:9px 15px;cursor:pointer;font:inherit;font-size:13px;transition:.2s}
+.chip span{opacity:.6;font-size:11px}.chip:hover{color:var(--text);border-color:#d16b8f66}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 6px 18px #d16b8f33}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.card{position:relative;background:var(--surface);border-radius:var(--radius);overflow:hidden;border:1px solid #ffffff10;display:flex;flex-direction:column;opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease,border-color .3s,box-shadow .3s}
+.card.in{opacity:1;transform:none}.card:hover{border-color:var(--accent);box-shadow:0 18px 40px #0008;transform:translateY(-5px)}
+.photo{aspect-ratio:3/4;position:relative;background:var(--surface2);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .photo img{transform:scale(1.08)}
+.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,#11131899);pointer-events:none}
+.photo .badge{position:absolute;top:12px;left:12px;z-index:2;background:#111318cc;backdrop-filter:blur(8px);border:1px solid #ffffff26;border-radius:999px;padding:6px 11px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.ph{display:grid;place-items:center;height:100%;gap:10px;color:var(--muted);font-size:12px;text-align:center}.ph img{width:56px;height:56px;border-radius:50%;opacity:.7}
+.body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.body h3{margin:0;font-size:15px;font-weight:650;line-height:1.35}
+.desc{margin:0;color:var(--muted);font-size:12.5px;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.price{font-size:19px;font-weight:800;letter-spacing:-.5px}.price small{font-size:12px;font-weight:600;color:var(--muted)}
+.order{background:var(--accent);color:#fff;border:0;border-radius:11px;padding:10px 13px;cursor:pointer;font:inherit;font-size:12px;font-weight:700;transition:.2s}.order:focus-visible,.chip:focus-visible,.btn:focus-visible,.tgbtn:focus-visible{outline:3px solid #f7c9d8;outline-offset:3px}
+.order:hover{background:var(--accent2);transform:scale(1.04)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);border:1px dashed #ffffff1a;border-radius:var(--radius)}
+.steps{background:linear-gradient(180deg,#15171d,#111318);border-block:1px solid #ffffff0d}
+.steps .inner{max-width:1120px;margin:auto;padding:64px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.step{background:var(--surface);border:1px solid #ffffff0d;border-radius:var(--radius);padding:26px}
+.step .n{color:var(--accent2);font-size:12px;letter-spacing:.14em;font-weight:700}
+.step h3{margin:12px 0 8px;font-size:18px}.step p{margin:0;color:var(--muted);font-size:14px}
+footer{text-align:center;padding:44px 20px 60px;color:var(--muted);font-size:13px}
+footer img{width:48px;height:48px;border-radius:50%;margin-bottom:14px;border:2px solid var(--accent)}
+footer a{color:var(--accent2);text-decoration:none}
+.top,.toast{position:fixed;z-index:60;transition:.3s}
+.top{right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff1c;background:var(--surface);color:var(--text);font-size:20px;cursor:pointer;opacity:0;pointer-events:none}
+.top.show{opacity:1;pointer-events:auto}.top:hover{border-color:var(--accent);background:var(--accent)}
+.toast{left:50%;bottom:26px;transform:translate(-50%,24px);background:var(--surface);border:1px solid #ffffff1c;border-radius:14px;padding:13px 20px;box-shadow:0 16px 40px #000a;opacity:0;pointer-events:none;font-size:14px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{border:1px solid #ffffff1c;background:var(--surface);color:var(--text);border-radius:var(--radius);padding:26px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:#050609b8;backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 6px;font-size:21px}label{display:block;margin:12px 0 5px;color:var(--muted);font-size:13px}
+input.f{width:100%;padding:11px 13px;border-radius:11px;border:1px solid #ffffff1a;background:var(--bg);color:var(--text);font:inherit;outline:none}
+input.f:focus{border-color:var(--accent)}
+.actions{display:flex;gap:8px;margin-top:20px}.actions button{flex:1;padding:12px;border-radius:11px;border:0;cursor:pointer;font-weight:700}
+.go{background:var(--accent);color:#fff}.cancel{background:var(--surface2);color:var(--text)}
+@media(max-width:700px){.nav{display:none}.hero{padding:60px 18px 50px}.stats{gap:22px}.topbar .inner{padding:9px 14px}.tgbtn{padding:9px 11px;font-size:12px}.search{width:100%;min-width:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body{padding:12px}.body h3{font-size:13px}.price{font-size:16px}.order{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style></head><body>
+<div class="progress" id="progress"></div>
+<header class="topbar"><div class="inner">
+  <img class="logo" src="media/logo.svg" alt="Amora Shop">
+  <div class="brand">Amora Shop<small>заказ от 1 единицы</small></div>
+  <nav class="nav"><a href="#catalog">Каталог</a><a href="#how">Как заказать</a><a href="https://t.me/Neyropraktik_manager">Связаться</a></nav>
+  <a class="tgbtn" href="https://t.me/Neyropraktik_manager" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+</div></header>
+<section class="hero"><span class="orb a"></span><span class="orb b"></span>
+  <span class="badge-hero">Amora Shop · доставка по стране</span>
+  <h1>Одежда, которая <em>подчёркивает вас</em></h1>
+  <p>Актуальные образы, честные цены и отправка от одной единицы. Выберите товар — мы позаботимся об остальном.</p>
+  <div class="cta"><a class="btn primary" href="#catalog">Смотреть каталог</a><a class="btn ghost" href="https://t.me/Neyropraktik_manager" target="_blank" rel="noopener noreferrer">Задать вопрос</a></div>
+  <div class="stats">
+    <div class="stat"><b>88</b><span>товаров</span></div>
+    <div class="stat"><b>8</b><span>категорий</span></div>
+    <div class="stat"><b>1 шт</b><span>минимум заказа</span></div>
+  </div>
+</section>
+<div class="marquee"><div>Платья ✦ Джинсы ✦ Одежда ✦ Верхняя одежда ✦ Трикотаж ✦ Футболки ✦ Обувь ✦ Толстовки ✦ Платья ✦ Джинсы ✦ Одежда ✦ Верхняя одежда ✦ Трикотаж ✦ Футболки ✦ Обувь ✦ Толстовки ✦ </div></div>
+<main class="wrap" id="catalog">
+  <div class="sec-title"><div><h2>Каталог</h2><p>Нажмите на категорию или найдите товар по названию</p></div>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Поиск по каталогу" placeholder="Поиск по каталогу…" autocomplete="off"></label></div>
+  <div class="filters" id="filters"><button class="chip active" data-cat="all">Все <span>88</span></button><button class="chip" data-cat="Платья">Платья <span>11</span></button><button class="chip" data-cat="Джинсы">Джинсы <span>10</span></button><button class="chip" data-cat="Одежда">Одежда <span>26</span></button><button class="chip" data-cat="Верхняя одежда">Верхняя одежда <span>7</span></button><button class="chip" data-cat="Трикотаж">Трикотаж <span>26</span></button><button class="chip" data-cat="Футболки">Футболки <span>2</span></button><button class="chip" data-cat="Обувь">Обувь <span>2</span></button><button class="chip" data-cat="Толстовки">Толстовки <span>4</span></button></div>
+  <div class="grid" id="grid"><article class="card" style="transition-delay:0ms" data-cat="Платья" data-id="tg-13823" data-title="Платье в романтическом стиле, украшенное изящными розами на манжетах, уникальный дизайн включает отверстие для" data-desc="Платье в романтическом стиле, украшенное изящными розами на манжетах, уникальный дизайн включает отверстие для Размер: 42-44 Ткань: Масло стрейч" data-price="2250">
+    <div class="photo"><img src="media/tg-13823/01.jpg" alt="Платье в романтическом стиле, украшенное изящными розами на манжетах, уникальный дизайн включает отверстие для" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>Платье в романтическом стиле, украшенное изящными розами на манжетах, уникальный дизайн включает отверстие для</h3>
+      <p class="desc">Платье в романтическом стиле, украшенное изящными розами на манжетах, уникальный дизайн включает отверстие для Размер: 42-44 Ткань: Масло стрейч</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Джинсы" data-id="tg-13820" data-title="New 😍 Стильные джинсы" data-desc="New 😍 Стильные джинсы Размер: 48,50,52" data-price="1950">
+    <div class="photo"><img src="media/tg-13820/01.jpg" alt="New 😍 Стильные джинсы" loading="lazy"><span class="badge">Джинсы</span></div>
+    <div class="body">
+      <h3>New 😍 Стильные джинсы</h3>
+      <p class="desc">New 😍 Стильные джинсы Размер: 48,50,52</p>
+      <div class="bottom"><span class="price">1950 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Одежда" data-id="tg-13811" data-title="Дублёнка chocolate 🍫" data-desc="Дублёнка chocolate 🍫 Размер: 42,44,46,48" data-price="4050">
+    <div class="photo"><img src="media/tg-13811/01.jpg" alt="Дублёнка chocolate 🍫" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Дублёнка chocolate 🍫</h3>
+      <p class="desc">Дублёнка chocolate 🍫 Размер: 42,44,46,48</p>
+      <div class="bottom"><span class="price">4050 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Джинсы" data-id="tg-13806" data-title="New collection Джинсы Прямые 😍" data-desc="New collection Джинсы Прямые 😍 Размер: 40,42,44,46,48,50" data-price="1950">
+    <div class="photo"><img src="media/tg-13806/01.jpg" alt="New collection Джинсы Прямые 😍" loading="lazy"><span class="badge">Джинсы</span></div>
+    <div class="body">
+      <h3>New collection Джинсы Прямые 😍</h3>
+      <p class="desc">New collection Джинсы Прямые 😍 Размер: 40,42,44,46,48,50</p>
+      <div class="bottom"><span class="price">1950 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Одежда" data-id="tg-13800" data-title="Шикарный комплект из Денима 🔥" data-desc="Шикарный комплект из Денима 🔥 Размер: S,M" data-price="2250">
+    <div class="photo"><img src="media/tg-13800/01.jpg" alt="Шикарный комплект из Денима 🔥" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Шикарный комплект из Денима 🔥</h3>
+      <p class="desc">Шикарный комплект из Денима 🔥 Размер: S,M</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Платья" data-id="tg-13791" data-title="N E W У этого платья самая красивая деталь — драпировка. Мягкие складки спускаются от выреза, собираются на та" data-desc="N E W У этого платья самая красивая деталь — драпировка. Мягкие складки спускаются от выреза, собираются на та Размер: 42,44,46" data-price="3450">
+    <div class="photo"><img src="media/tg-13791/01.jpg" alt="N E W У этого платья самая красивая деталь — драпировка. Мягкие складки спускаются от выреза, собираются на та" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>N E W У этого платья самая красивая деталь — драпировка. Мягкие складки спускаются от выреза, собираются на та</h3>
+      <p class="desc">N E W У этого платья самая красивая деталь — драпировка. Мягкие складки спускаются от выреза, собираются на та Размер: 42,44,46</p>
+      <div class="bottom"><span class="price">3450 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Верхняя одежда" data-id="tg-13783" data-title="Куртка❤️‍🔥" data-desc="Куртка❤️‍🔥 Размер: 42-44,46-48 Ткань: Нейлон с наполнением холофайбер" data-price="4050">
+    <div class="photo"><img src="media/tg-13783/01.jpg" alt="Куртка❤️‍🔥" loading="lazy"><span class="badge">Верхняя одежда</span></div>
+    <div class="body">
+      <h3>Куртка❤️‍🔥</h3>
+      <p class="desc">Куртка❤️‍🔥 Размер: 42-44,46-48 Ткань: Нейлон с наполнением холофайбер</p>
+      <div class="bottom"><span class="price">4050 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Трикотаж" data-id="tg-13776" data-title="Невероятный свитер будет сочетаться с различными образами! Джемпер очень мягкий, невесомый-свободный силуэт не" data-desc="Невероятный свитер будет сочетаться с различными образами! Джемпер очень мягкий, невесомый-свободный силуэт не Размер: единый 42/48" data-price="2850">
+    <div class="photo"><img src="media/tg-13776/01.jpg" alt="Невероятный свитер будет сочетаться с различными образами! Джемпер очень мягкий, невесомый-свободный силуэт не" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Невероятный свитер будет сочетаться с различными образами! Джемпер очень мягкий, невесомый-свободный силуэт не</h3>
+      <p class="desc">Невероятный свитер будет сочетаться с различными образами! Джемпер очень мягкий, невесомый-свободный силуэт не Размер: единый 42/48</p>
+      <div class="bottom"><span class="price">2850 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:0ms" data-cat="Одежда" data-id="tg-13770" data-title="Распродажа ‼️" data-desc="Распродажа ‼️ Размер: 36,37,38,39" data-price="1650">
+    <div class="photo"><img src="media/tg-13770/01.jpg" alt="Распродажа ‼️" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Распродажа ‼️</h3>
+      <p class="desc">Распродажа ‼️ Размер: 36,37,38,39</p>
+      <div class="bottom"><span class="price">1650 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Трикотаж" data-id="tg-13762" data-title="Трикотажный костюм Адидас 🎀" data-desc="Трикотажный костюм Адидас 🎀 Размер: 42/48 стандарт" data-price="4050">
+    <div class="photo"><img src="media/tg-13762/01.jpg" alt="Трикотажный костюм Адидас 🎀" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Трикотажный костюм Адидас 🎀</h3>
+      <p class="desc">Трикотажный костюм Адидас 🎀 Размер: 42/48 стандарт</p>
+      <div class="bottom"><span class="price">4050 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Трикотаж" data-id="tg-13757" data-title="Кардиган с капюшоном из плотного трикотажа с мехом 💓" data-desc="Кардиган с капюшоном из плотного трикотажа с мехом 💓 Размер: 42/48 единый Ткань: Трикотаж лапша" data-price="3300">
+    <div class="photo"><img src="media/tg-13757/01.jpg" alt="Кардиган с капюшоном из плотного трикотажа с мехом 💓" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Кардиган с капюшоном из плотного трикотажа с мехом 💓</h3>
+      <p class="desc">Кардиган с капюшоном из плотного трикотажа с мехом 💓 Размер: 42/48 единый Ткань: Трикотаж лапша</p>
+      <div class="bottom"><span class="price">3300 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Платья" data-id="tg-13749" data-title="Женское платье-блейзер Beainmmry🤍" data-desc="Женское платье-блейзер Beainmmry🤍 Размер: S,M" data-price="2700">
+    <div class="photo"><img src="media/tg-13749/01.jpg" alt="Женское платье-блейзер Beainmmry🤍" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>Женское платье-блейзер Beainmmry🤍</h3>
+      <p class="desc">Женское платье-блейзер Beainmmry🤍 Размер: S,M</p>
+      <div class="bottom"><span class="price">2700 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Платья" data-id="tg-13745" data-title="Платье с кейпом для особенных моментов ✨ Полностью с подкладкой сзади регулируется как карсет подчеркивают ваш" data-desc="Платье с кейпом для особенных моментов ✨ Полностью с подкладкой сзади регулируется как карсет подчеркивают ваш Размер: S,M" data-price="2250">
+    <div class="photo"><img src="media/tg-13745/01.jpg" alt="Платье с кейпом для особенных моментов ✨ Полностью с подкладкой сзади регулируется как карсет подчеркивают ваш" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>Платье с кейпом для особенных моментов ✨ Полностью с подкладкой сзади регулируется как карсет подчеркивают ваш</h3>
+      <p class="desc">Платье с кейпом для особенных моментов ✨ Полностью с подкладкой сзади регулируется как карсет подчеркивают ваш Размер: S,M</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Трикотаж" data-id="tg-13736" data-title="Свободный свитер-оверсайз с красиво-открытой спинкой и кроем «летучая мышка»!🎀" data-desc="Свободный свитер-оверсайз с красиво-открытой спинкой и кроем «летучая мышка»!🎀 Размер: 42-48 единый" data-price="3450">
+    <div class="photo"><img src="media/tg-13736/01.jpg" alt="Свободный свитер-оверсайз с красиво-открытой спинкой и кроем «летучая мышка»!🎀" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Свободный свитер-оверсайз с красиво-открытой спинкой и кроем «летучая мышка»!🎀</h3>
+      <p class="desc">Свободный свитер-оверсайз с красиво-открытой спинкой и кроем «летучая мышка»!🎀 Размер: 42-48 единый</p>
+      <div class="bottom"><span class="price">3450 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Трикотаж" data-id="tg-13729" data-title="Костюм двойка из твида 🤍 Жакет + юбка — стильная посадка, аккуратный крой и приятная фактура ткани." data-desc="Костюм двойка из твида 🤍 Жакет + юбка — стильная посадка, аккуратный крой и приятная фактура ткани. Размер: ы: S,M Ткань: твид" data-price="3600">
+    <div class="photo"><img src="media/tg-13729/01.jpg" alt="Костюм двойка из твида 🤍 Жакет + юбка — стильная посадка, аккуратный крой и приятная фактура ткани." loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Костюм двойка из твида 🤍 Жакет + юбка — стильная посадка, аккуратный крой и приятная фактура ткани.</h3>
+      <p class="desc">Костюм двойка из твида 🤍 Жакет + юбка — стильная посадка, аккуратный крой и приятная фактура ткани. Размер: ы: S,M Ткань: твид</p>
+      <div class="bottom"><span class="price">3600 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Верхняя одежда" data-id="tg-13721" data-title="Мягкая куртка с принтом Объёмная куртка на молнии с воротником-стойкой и контрастными сердцами." data-desc="Мягкая куртка с принтом Объёмная куртка на молнии с воротником-стойкой и контрастными сердцами. Размер: 𝟒𝟐–𝟒𝟖 единый" data-price="3000">
+    <div class="photo"><img src="media/tg-13721/01.jpg" alt="Мягкая куртка с принтом Объёмная куртка на молнии с воротником-стойкой и контрастными сердцами." loading="lazy"><span class="badge">Верхняя одежда</span></div>
+    <div class="body">
+      <h3>Мягкая куртка с принтом Объёмная куртка на молнии с воротником-стойкой и контрастными сердцами.</h3>
+      <p class="desc">Мягкая куртка с принтом Объёмная куртка на молнии с воротником-стойкой и контрастными сердцами. Размер: 𝟒𝟐–𝟒𝟖 единый</p>
+      <div class="bottom"><span class="price">3000 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:0ms" data-cat="Платья" data-id="tg-13717" data-title="Классные вечерние платья 🥂" data-desc="Классные вечерние платья 🥂 Размер: S,M Ткань: Пайетка" data-price="2250">
+    <div class="photo"><img src="media/tg-13717/01.jpg" alt="Классные вечерние платья 🥂" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>Классные вечерние платья 🥂</h3>
+      <p class="desc">Классные вечерние платья 🥂 Размер: S,M Ткань: Пайетка</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Одежда" data-id="tg-13710" data-title="Лонгслив с кружевами✨" data-desc="Лонгслив с кружевами✨ Размер: единый 42/48" data-price="1800">
+    <div class="photo"><img src="media/tg-13710/01.jpg" alt="Лонгслив с кружевами✨" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Лонгслив с кружевами✨</h3>
+      <p class="desc">Лонгслив с кружевами✨ Размер: единый 42/48</p>
+      <div class="bottom"><span class="price">1800 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Одежда" data-id="tg-13701" data-title="Шикарные шубы премиального качества в одном трендовом цвете 🩶" data-desc="Шикарные шубы премиального качества в одном трендовом цвете 🩶 Размер: 40,42,44,46,48" data-price="4500">
+    <div class="photo"><img src="media/tg-13701/01.jpg" alt="Шикарные шубы премиального качества в одном трендовом цвете 🩶" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Шикарные шубы премиального качества в одном трендовом цвете 🩶</h3>
+      <p class="desc">Шикарные шубы премиального качества в одном трендовом цвете 🩶 Размер: 40,42,44,46,48</p>
+      <div class="bottom"><span class="price">4500 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Футболки" data-id="tg-13697" data-title="Стильная oversize футболка с яркими принтами в виде сердечек — идеальный вариант для уютных домашних образов и" data-desc="Стильная oversize футболка с яркими принтами в виде сердечек — идеальный вариант для уютных домашних образов и Размер: 42-48 (единый)" data-price="1280">
+    <div class="photo"><img src="media/tg-13697/01.jpg" alt="Стильная oversize футболка с яркими принтами в виде сердечек — идеальный вариант для уютных домашних образов и" loading="lazy"><span class="badge">Футболки</span></div>
+    <div class="body">
+      <h3>Стильная oversize футболка с яркими принтами в виде сердечек — идеальный вариант для уютных домашних образов и</h3>
+      <p class="desc">Стильная oversize футболка с яркими принтами в виде сердечек — идеальный вариант для уютных домашних образов и Размер: 42-48 (единый)</p>
+      <div class="bottom"><span class="price">1280 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Платья" data-id="tg-13691" data-title="Стильная шубка в трендовом дизайне✨ Лёгкая, тёплая и очень мягкая – станет ярким акцентом в любом образе. Отли" data-desc="Стильная шубка в трендовом дизайне✨ Лёгкая, тёплая и очень мягкая – станет ярким акцентом в любом образе. Отли Размер: ы: 40,42,44,46,48,50" data-price="4950">
+    <div class="photo"><img src="media/tg-13691/01.jpg" alt="Стильная шубка в трендовом дизайне✨ Лёгкая, тёплая и очень мягкая – станет ярким акцентом в любом образе. Отли" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>Стильная шубка в трендовом дизайне✨ Лёгкая, тёплая и очень мягкая – станет ярким акцентом в любом образе. Отли</h3>
+      <p class="desc">Стильная шубка в трендовом дизайне✨ Лёгкая, тёплая и очень мягкая – станет ярким акцентом в любом образе. Отли Размер: ы: 40,42,44,46,48,50</p>
+      <div class="bottom"><span class="price">4950 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Джинсы" data-id="tg-13687" data-title="Новинка! Утеплённые джинсы «Бэмби» 🐆 Трендовый анималистичный принт, широкий крой и мягкий начёс внутри. Стиль" data-desc="Новинка! Утеплённые джинсы «Бэмби» 🐆 Трендовый анималистичный принт, широкий крой и мягкий начёс внутри. Стиль Размер: ы: S,M,L" data-price="5700">
+    <div class="photo"><img src="media/tg-13687/01.jpg" alt="Новинка! Утеплённые джинсы «Бэмби» 🐆 Трендовый анималистичный принт, широкий крой и мягкий начёс внутри. Стиль" loading="lazy"><span class="badge">Джинсы</span></div>
+    <div class="body">
+      <h3>Новинка! Утеплённые джинсы «Бэмби» 🐆 Трендовый анималистичный принт, широкий крой и мягкий начёс внутри. Стиль</h3>
+      <p class="desc">Новинка! Утеплённые джинсы «Бэмби» 🐆 Трендовый анималистичный принт, широкий крой и мягкий начёс внутри. Стиль Размер: ы: S,M,L</p>
+      <div class="bottom"><span class="price">5700 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Обувь" data-id="tg-13682" data-title="Угги❄️" data-desc="Угги❄️ Размер: 36,37,38,39,40,41" data-price="2250">
+    <div class="photo"><img src="media/tg-13682/01.jpg" alt="Угги❄️" loading="lazy"><span class="badge">Обувь</span></div>
+    <div class="body">
+      <h3>Угги❄️</h3>
+      <p class="desc">Угги❄️ Размер: 36,37,38,39,40,41</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Трикотаж" data-id="tg-13674" data-title="Костюм-двойка на молнии Комплект из кардигана на молнии и брюк для прохладной погоды, расцветки на выбор. ❤️" data-desc="Костюм-двойка на молнии Комплект из кардигана на молнии и брюк для прохладной погоды, расцветки на выбор. ❤️ Размер: 𝐎𝐍𝐄 𝐒𝐈𝐙𝐄 (𝟒𝟐–𝟒𝟖)" data-price="3600">
+    <div class="photo"><img src="media/tg-13674/01.jpg" alt="Костюм-двойка на молнии Комплект из кардигана на молнии и брюк для прохладной погоды, расцветки на выбор. ❤️" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Костюм-двойка на молнии Комплект из кардигана на молнии и брюк для прохладной погоды, расцветки на выбор. ❤️</h3>
+      <p class="desc">Костюм-двойка на молнии Комплект из кардигана на молнии и брюк для прохладной погоды, расцветки на выбор. ❤️ Размер: 𝐎𝐍𝐄 𝐒𝐈𝐙𝐄 (𝟒𝟐–𝟒𝟖)</p>
+      <div class="bottom"><span class="price">3600 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:0ms" data-cat="Обувь" data-id="tg-13670" data-title="Распродажа ❤️‍🔥Осенние ботинки" data-desc="Распродажа ❤️‍🔥Осенние ботинки Размер: 36,37,38,39,40,41" data-price="1430">
+    <div class="photo"><img src="media/tg-13670/01.jpg" alt="Распродажа ❤️‍🔥Осенние ботинки" loading="lazy"><span class="badge">Обувь</span></div>
+    <div class="body">
+      <h3>Распродажа ❤️‍🔥Осенние ботинки</h3>
+      <p class="desc">Распродажа ❤️‍🔥Осенние ботинки Размер: 36,37,38,39,40,41</p>
+      <div class="bottom"><span class="price">1430 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Толстовки" data-id="tg-13660" data-title="Утепленная толстовка на флисе 😺" data-desc="Утепленная толстовка на флисе 😺 Размер: ы: 42-50 единый" data-price="1950">
+    <div class="photo"><img src="media/tg-13660/01.jpg" alt="Утепленная толстовка на флисе 😺" loading="lazy"><span class="badge">Толстовки</span></div>
+    <div class="body">
+      <h3>Утепленная толстовка на флисе 😺</h3>
+      <p class="desc">Утепленная толстовка на флисе 😺 Размер: ы: 42-50 единый</p>
+      <div class="bottom"><span class="price">1950 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Трикотаж" data-id="tg-13657" data-title="Женский спортивный костюм, косуха плотной ткани. Утепленная двойка оверсайз состоит широких штанов с высокой п" data-desc="Женский спортивный костюм, косуха плотной ткани. Утепленная двойка оверсайз состоит широких штанов с высокой п Размер: ы: S (42-44)" data-price="2400">
+    <div class="photo"><img src="media/tg-13657/01.jpg" alt="Женский спортивный костюм, косуха плотной ткани. Утепленная двойка оверсайз состоит широких штанов с высокой п" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Женский спортивный костюм, косуха плотной ткани. Утепленная двойка оверсайз состоит широких штанов с высокой п</h3>
+      <p class="desc">Женский спортивный костюм, косуха плотной ткани. Утепленная двойка оверсайз состоит широких штанов с высокой п Размер: ы: S (42-44)</p>
+      <div class="bottom"><span class="price">2400 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Одежда" data-id="tg-13647" data-title="Самая трендовая двойка кофта + накидка самых ходовых расцветках🎀" data-desc="Самая трендовая двойка кофта + накидка самых ходовых расцветках🎀 Размер: 42-48 единый" data-price="3150">
+    <div class="photo"><img src="media/tg-13647/01.jpg" alt="Самая трендовая двойка кофта + накидка самых ходовых расцветках🎀" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Самая трендовая двойка кофта + накидка самых ходовых расцветках🎀</h3>
+      <p class="desc">Самая трендовая двойка кофта + накидка самых ходовых расцветках🎀 Размер: 42-48 единый</p>
+      <div class="bottom"><span class="price">3150 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Трикотаж" data-id="tg-13640" data-title="New collection 🔝🔝🔝 КОСТЮМ, В КОТОРОМ СТИЛЬ И КОМФОРТ ИДЕАЛЬНО СОЧЕТАЮТСЯ!" data-desc="New collection 🔝🔝🔝 КОСТЮМ, В КОТОРОМ СТИЛЬ И КОМФОРТ ИДЕАЛЬНО СОЧЕТАЮТСЯ! Размер: 46,48,50,52,54,56 Ткань: двухсторонний флис" data-price="3000">
+    <div class="photo"><img src="media/tg-13640/01.jpg" alt="New collection 🔝🔝🔝 КОСТЮМ, В КОТОРОМ СТИЛЬ И КОМФОРТ ИДЕАЛЬНО СОЧЕТАЮТСЯ!" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>New collection 🔝🔝🔝 КОСТЮМ, В КОТОРОМ СТИЛЬ И КОМФОРТ ИДЕАЛЬНО СОЧЕТАЮТСЯ!</h3>
+      <p class="desc">New collection 🔝🔝🔝 КОСТЮМ, В КОТОРОМ СТИЛЬ И КОМФОРТ ИДЕАЛЬНО СОЧЕТАЮТСЯ! Размер: 46,48,50,52,54,56 Ткань: двухсторонний флис</p>
+      <div class="bottom"><span class="price">3000 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Платья" data-id="tg-13634" data-title="Элегантное платье, которое покорит Ваше сердце с нежной расветки 💞" data-desc="Элегантное платье, которое покорит Ваше сердце с нежной расветки 💞 Размер: ы : S,M" data-price="2250">
+    <div class="photo"><img src="media/tg-13634/01.jpg" alt="Элегантное платье, которое покорит Ваше сердце с нежной расветки 💞" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>Элегантное платье, которое покорит Ваше сердце с нежной расветки 💞</h3>
+      <p class="desc">Элегантное платье, которое покорит Ваше сердце с нежной расветки 💞 Размер: ы : S,M</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Трикотаж" data-id="tg-13630" data-title="Стильный костюм двойка📌" data-desc="Стильный костюм двойка📌 Размер: ы: M(42-44),L(46-48)" data-price="3900">
+    <div class="photo"><img src="media/tg-13630/01.jpg" alt="Стильный костюм двойка📌" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Стильный костюм двойка📌</h3>
+      <p class="desc">Стильный костюм двойка📌 Размер: ы: M(42-44),L(46-48)</p>
+      <div class="bottom"><span class="price">3900 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Верхняя одежда" data-id="tg-13622" data-title="Куртка, холлофайбер❄️" data-desc="Куртка, холлофайбер❄️ Размер: 42,44,46,48,50,52" data-price="3150">
+    <div class="photo"><img src="media/tg-13622/01.jpg" alt="Куртка, холлофайбер❄️" loading="lazy"><span class="badge">Верхняя одежда</span></div>
+    <div class="body">
+      <h3>Куртка, холлофайбер❄️</h3>
+      <p class="desc">Куртка, холлофайбер❄️ Размер: 42,44,46,48,50,52</p>
+      <div class="bottom"><span class="price">3150 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:0ms" data-cat="Джинсы" data-id="tg-13618" data-title="Стильные широкие джинсы ❤️" data-desc="Стильные широкие джинсы ❤️ Размер: 40,42,44,46,48,50" data-price="1950">
+    <div class="photo"><img src="media/tg-13618/01.jpg" alt="Стильные широкие джинсы ❤️" loading="lazy"><span class="badge">Джинсы</span></div>
+    <div class="body">
+      <h3>Стильные широкие джинсы ❤️</h3>
+      <p class="desc">Стильные широкие джинсы ❤️ Размер: 40,42,44,46,48,50</p>
+      <div class="bottom"><span class="price">1950 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Джинсы" data-id="tg-13614" data-title="Стильные широкие джинсы 🎁" data-desc="Стильные широкие джинсы 🎁 Размер: 40,42,44,46,48,50" data-price="1950">
+    <div class="photo"><img src="media/tg-13614/01.jpg" alt="Стильные широкие джинсы 🎁" loading="lazy"><span class="badge">Джинсы</span></div>
+    <div class="body">
+      <h3>Стильные широкие джинсы 🎁</h3>
+      <p class="desc">Стильные широкие джинсы 🎁 Размер: 40,42,44,46,48,50</p>
+      <div class="bottom"><span class="price">1950 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Одежда" data-id="tg-13605" data-title="Женские фактурные и кожаные брюки-клёш уже в продаже! 🤍" data-desc="Женские фактурные и кожаные брюки-клёш уже в продаже! 🤍 Размер: ы: M(42,44), L (46,48)" data-price="3450">
+    <div class="photo"><img src="media/tg-13605/01.jpg" alt="Женские фактурные и кожаные брюки-клёш уже в продаже! 🤍" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Женские фактурные и кожаные брюки-клёш уже в продаже! 🤍</h3>
+      <p class="desc">Женские фактурные и кожаные брюки-клёш уже в продаже! 🤍 Размер: ы: M(42,44), L (46,48)</p>
+      <div class="bottom"><span class="price">3450 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Трикотаж" data-id="tg-13601" data-title="МАНДАРИНОВОЕ НАСТРОЕНИЕ — ЯРКАЯ НОВИНКА Тот самый свитер, который создаёт новогоднее настроение с первого взгл" data-desc="МАНДАРИНОВОЕ НАСТРОЕНИЕ — ЯРКАЯ НОВИНКА Тот самый свитер, который создаёт новогоднее настроение с первого взгл Размер: 42-50 единый" data-price="1650">
+    <div class="photo"><img src="media/tg-13601/01.jpg" alt="МАНДАРИНОВОЕ НАСТРОЕНИЕ — ЯРКАЯ НОВИНКА Тот самый свитер, который создаёт новогоднее настроение с первого взгл" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>МАНДАРИНОВОЕ НАСТРОЕНИЕ — ЯРКАЯ НОВИНКА Тот самый свитер, который создаёт новогоднее настроение с первого взгл</h3>
+      <p class="desc">МАНДАРИНОВОЕ НАСТРОЕНИЕ — ЯРКАЯ НОВИНКА Тот самый свитер, который создаёт новогоднее настроение с первого взгл Размер: 42-50 единый</p>
+      <div class="bottom"><span class="price">1650 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Трикотаж" data-id="tg-13595" data-title="Самый уютный костюмчик доступен к заказу.🎀" data-desc="Самый уютный костюмчик доступен к заказу.🎀 Размер: ы: S(42/44),M(46/48)" data-price="2700">
+    <div class="photo"><img src="media/tg-13595/01.jpg" alt="Самый уютный костюмчик доступен к заказу.🎀" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Самый уютный костюмчик доступен к заказу.🎀</h3>
+      <p class="desc">Самый уютный костюмчик доступен к заказу.🎀 Размер: ы: S(42/44),M(46/48)</p>
+      <div class="bottom"><span class="price">2700 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Верхняя одежда" data-id="tg-13586" data-title="Зимняя куртка с принтом Стеганая куртка с капюшоном из непромокаемой ткани для холодного сезона.🌟" data-desc="Зимняя куртка с принтом Стеганая куртка с капюшоном из непромокаемой ткани для холодного сезона.🌟 Размер: S, M, L" data-price="7200">
+    <div class="photo"><img src="media/tg-13586/01.jpg" alt="Зимняя куртка с принтом Стеганая куртка с капюшоном из непромокаемой ткани для холодного сезона.🌟" loading="lazy"><span class="badge">Верхняя одежда</span></div>
+    <div class="body">
+      <h3>Зимняя куртка с принтом Стеганая куртка с капюшоном из непромокаемой ткани для холодного сезона.🌟</h3>
+      <p class="desc">Зимняя куртка с принтом Стеганая куртка с капюшоном из непромокаемой ткани для холодного сезона.🌟 Размер: S, M, L</p>
+      <div class="bottom"><span class="price">7200 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Трикотаж" data-id="tg-13580" data-title="Двухсторонний теплый флис Костюм отличная база для осеннего гардероба брюки сидят идеально на талии и подчерки" data-desc="Двухсторонний теплый флис Костюм отличная база для осеннего гардероба брюки сидят идеально на талии и подчерки Размер: ы : S(42-44), M(46-48) Ткань: Д" data-price="2250">
+    <div class="photo"><img src="media/tg-13580/01.jpg" alt="Двухсторонний теплый флис Костюм отличная база для осеннего гардероба брюки сидят идеально на талии и подчерки" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Двухсторонний теплый флис Костюм отличная база для осеннего гардероба брюки сидят идеально на талии и подчерки</h3>
+      <p class="desc">Двухсторонний теплый флис Костюм отличная база для осеннего гардероба брюки сидят идеально на талии и подчерки Размер: ы : S(42-44), M(46-48) Ткань: Д…</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Джинсы" data-id="tg-13576" data-title="Базовые серые джинсы☺️" data-desc="Базовые серые джинсы☺️ Размер: ы: 40,42,44,46,48" data-price="2700">
+    <div class="photo"><img src="media/tg-13576/01.jpg" alt="Базовые серые джинсы☺️" loading="lazy"><span class="badge">Джинсы</span></div>
+    <div class="body">
+      <h3>Базовые серые джинсы☺️</h3>
+      <p class="desc">Базовые серые джинсы☺️ Размер: ы: 40,42,44,46,48</p>
+      <div class="bottom"><span class="price">2700 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:0ms" data-cat="Одежда" data-id="tg-13573" data-title="Корсет с качественной гипюра в великолепном качестве❤️‍🔥" data-desc="Корсет с качественной гипюра в великолепном качестве❤️‍🔥 Размер: ы: S,M" data-price="2030">
+    <div class="photo"><img src="media/tg-13573/01.jpg" alt="Корсет с качественной гипюра в великолепном качестве❤️‍🔥" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Корсет с качественной гипюра в великолепном качестве❤️‍🔥</h3>
+      <p class="desc">Корсет с качественной гипюра в великолепном качестве❤️‍🔥 Размер: ы: S,M</p>
+      <div class="bottom"><span class="price">2030 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Трикотаж" data-id="tg-13565" data-title="ПАРНЫЕ КОСТЮМЫ С ГЕРБОМ РОССИИ 🇷🇺 Один стиль на двоих! Стильные, тёплые и невероятно комфортные костюмы для не" data-desc="ПАРНЫЕ КОСТЮМЫ С ГЕРБОМ РОССИИ 🇷🇺 Один стиль на двоих! Стильные, тёплые и невероятно комфортные костюмы для не Размер: ы: S(42-44),M(46-48),L(50-52)" data-price="3300">
+    <div class="photo"><img src="media/tg-13565/01.jpg" alt="ПАРНЫЕ КОСТЮМЫ С ГЕРБОМ РОССИИ 🇷🇺 Один стиль на двоих! Стильные, тёплые и невероятно комфортные костюмы для не" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>ПАРНЫЕ КОСТЮМЫ С ГЕРБОМ РОССИИ 🇷🇺 Один стиль на двоих! Стильные, тёплые и невероятно комфортные костюмы для не</h3>
+      <p class="desc">ПАРНЫЕ КОСТЮМЫ С ГЕРБОМ РОССИИ 🇷🇺 Один стиль на двоих! Стильные, тёплые и невероятно комфортные костюмы для не Размер: ы: S(42-44),M(46-48),L(50-52)…</p>
+      <div class="bottom"><span class="price">3300 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Трикотаж" data-id="tg-13556" data-title="Вязаный костюм-двойка Комплект из кофты на молнии и брюк для повседневной носки. ❤️" data-desc="Вязаный костюм-двойка Комплект из кофты на молнии и брюк для повседневной носки. ❤️ Размер: 𝐎𝐍𝐄 𝐒𝐈𝐙𝐄 (𝟒𝟐–𝟒𝟖)" data-price="3450">
+    <div class="photo"><img src="media/tg-13556/01.jpg" alt="Вязаный костюм-двойка Комплект из кофты на молнии и брюк для повседневной носки. ❤️" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Вязаный костюм-двойка Комплект из кофты на молнии и брюк для повседневной носки. ❤️</h3>
+      <p class="desc">Вязаный костюм-двойка Комплект из кофты на молнии и брюк для повседневной носки. ❤️ Размер: 𝐎𝐍𝐄 𝐒𝐈𝐙𝐄 (𝟒𝟐–𝟒𝟖)</p>
+      <div class="bottom"><span class="price">3450 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Джинсы" data-id="tg-13553" data-title="NEW COLLECTION ⚡️ ДЖИНСЫ ТРУБЫ В БАЗОВОМ ЦВЕТЕ 🥰" data-desc="NEW COLLECTION ⚡️ ДЖИНСЫ ТРУБЫ В БАЗОВОМ ЦВЕТЕ 🥰 Размер: 40,42,44,46,48,50" data-price="1800">
+    <div class="photo"><img src="media/tg-13553/01.jpg" alt="NEW COLLECTION ⚡️ ДЖИНСЫ ТРУБЫ В БАЗОВОМ ЦВЕТЕ 🥰" loading="lazy"><span class="badge">Джинсы</span></div>
+    <div class="body">
+      <h3>NEW COLLECTION ⚡️ ДЖИНСЫ ТРУБЫ В БАЗОВОМ ЦВЕТЕ 🥰</h3>
+      <p class="desc">NEW COLLECTION ⚡️ ДЖИНСЫ ТРУБЫ В БАЗОВОМ ЦВЕТЕ 🥰 Размер: 40,42,44,46,48,50</p>
+      <div class="bottom"><span class="price">1800 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Толстовки" data-id="tg-13545" data-title="Женское худи свободного кроя - оверсайз изготовленное из мягкого и приятного к телу материала 🩶" data-desc="Женское худи свободного кроя - оверсайз изготовленное из мягкого и приятного к телу материала 🩶 Размер: 42-48 единый Ткань: Трехнитка на флисе" data-price="1800">
+    <div class="photo"><img src="media/tg-13545/01.jpg" alt="Женское худи свободного кроя - оверсайз изготовленное из мягкого и приятного к телу материала 🩶" loading="lazy"><span class="badge">Толстовки</span></div>
+    <div class="body">
+      <h3>Женское худи свободного кроя - оверсайз изготовленное из мягкого и приятного к телу материала 🩶</h3>
+      <p class="desc">Женское худи свободного кроя - оверсайз изготовленное из мягкого и приятного к телу материала 🩶 Размер: 42-48 единый Ткань: Трехнитка на флисе</p>
+      <div class="bottom"><span class="price">1800 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Трикотаж" data-id="tg-13536" data-title="Новинка 😍 Детский спортивный костюм" data-desc="Новинка 😍 Детский спортивный костюм Размер: 28(92-98), 30(104), 32(110), 32(116), 34(122), 36(128) Ткань: двухсторонний флис" data-price="2250">
+    <div class="photo"><img src="media/tg-13536/01.jpg" alt="Новинка 😍 Детский спортивный костюм" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Новинка 😍 Детский спортивный костюм</h3>
+      <p class="desc">Новинка 😍 Детский спортивный костюм Размер: 28(92-98), 30(104), 32(110), 32(116), 34(122), 36(128) Ткань: двухсторонний флис</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Трикотаж" data-id="tg-13527" data-title="Те самые нашумевшие костюмы с гербом РФ 🇷🇺 В зимнем варианте Материал: двухсторонний Флис" data-desc="Те самые нашумевшие костюмы с гербом РФ 🇷🇺 В зимнем варианте Материал: двухсторонний Флис Размер: ы: S(42-44), M(46-48)" data-price="3150">
+    <div class="photo"><img src="media/tg-13527/01.jpg" alt="Те самые нашумевшие костюмы с гербом РФ 🇷🇺 В зимнем варианте Материал: двухсторонний Флис" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Те самые нашумевшие костюмы с гербом РФ 🇷🇺 В зимнем варианте Материал: двухсторонний Флис</h3>
+      <p class="desc">Те самые нашумевшие костюмы с гербом РФ 🇷🇺 В зимнем варианте Материал: двухсторонний Флис Размер: ы: S(42-44), M(46-48)</p>
+      <div class="bottom"><span class="price">3150 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Одежда" data-id="tg-13522" data-title="Долгожданная комбинированная двойка 💗" data-desc="Долгожданная комбинированная двойка 💗 Размер: 42,44,46,48,50,52 Ткань: Двухсторонняя флис" data-price="3000">
+    <div class="photo"><img src="media/tg-13522/01.jpg" alt="Долгожданная комбинированная двойка 💗" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Долгожданная комбинированная двойка 💗</h3>
+      <p class="desc">Долгожданная комбинированная двойка 💗 Размер: 42,44,46,48,50,52 Ткань: Двухсторонняя флис</p>
+      <div class="bottom"><span class="price">3000 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:0ms" data-cat="Одежда" data-id="tg-13515" data-title="Мягкая пушистая кофта Пушистая кофта на пуговицах с коротким рукавом для прохладных дней. ❤️" data-desc="Мягкая пушистая кофта Пушистая кофта на пуговицах с коротким рукавом для прохладных дней. ❤️ Размер: 𝐎𝐍𝐄 𝐒𝐈𝐙𝐄 (𝟒𝟐–𝟒𝟖)" data-price="2250">
+    <div class="photo"><img src="media/tg-13515/01.jpg" alt="Мягкая пушистая кофта Пушистая кофта на пуговицах с коротким рукавом для прохладных дней. ❤️" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Мягкая пушистая кофта Пушистая кофта на пуговицах с коротким рукавом для прохладных дней. ❤️</h3>
+      <p class="desc">Мягкая пушистая кофта Пушистая кофта на пуговицах с коротким рукавом для прохладных дней. ❤️ Размер: 𝐎𝐍𝐄 𝐒𝐈𝐙𝐄 (𝟒𝟐–𝟒𝟖)</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Верхняя одежда" data-id="tg-13510" data-title="Куртка ❤️‍🔥" data-desc="Куртка ❤️‍🔥 Размер: М,L" data-price="5250">
+    <div class="photo"><img src="media/tg-13510/01.jpg" alt="Куртка ❤️‍🔥" loading="lazy"><span class="badge">Верхняя одежда</span></div>
+    <div class="body">
+      <h3>Куртка ❤️‍🔥</h3>
+      <p class="desc">Куртка ❤️‍🔥 Размер: М,L</p>
+      <div class="bottom"><span class="price">5250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Одежда" data-id="tg-13504" data-title="Наконец-то получили долгожданные ШУБЫ! 🔥 Девочки, свежая поставка — красота!" data-desc="Наконец-то получили долгожданные ШУБЫ! 🔥 Девочки, свежая поставка — красота! Размер: ы: 40,42,44,46,48,50" data-price="4200">
+    <div class="photo"><img src="media/tg-13504/01.jpg" alt="Наконец-то получили долгожданные ШУБЫ! 🔥 Девочки, свежая поставка — красота!" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Наконец-то получили долгожданные ШУБЫ! 🔥 Девочки, свежая поставка — красота!</h3>
+      <p class="desc">Наконец-то получили долгожданные ШУБЫ! 🔥 Девочки, свежая поставка — красота! Размер: ы: 40,42,44,46,48,50</p>
+      <div class="bottom"><span class="price">4200 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Платья" data-id="tg-13500" data-title="Снова радуем вас новый коллекцией 🫰 Классные вечерние платья Платья На подкладке ♥️" data-desc="Снова радуем вас новый коллекцией 🫰 Классные вечерние платья Платья На подкладке ♥️ Размер: S,M" data-price="2100">
+    <div class="photo"><img src="media/tg-13500/01.jpg" alt="Снова радуем вас новый коллекцией 🫰 Классные вечерние платья Платья На подкладке ♥️" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>Снова радуем вас новый коллекцией 🫰 Классные вечерние платья Платья На подкладке ♥️</h3>
+      <p class="desc">Снова радуем вас новый коллекцией 🫰 Классные вечерние платья Платья На подкладке ♥️ Размер: S,M</p>
+      <div class="bottom"><span class="price">2100 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Джинсы" data-id="tg-13496" data-title="Шикарные камуфляжные джинсы в стиле банан 🤭" data-desc="Шикарные камуфляжные джинсы в стиле банан 🤭 Размер: 40,42,44,46,48,50" data-price="3000">
+    <div class="photo"><img src="media/tg-13496/01.jpg" alt="Шикарные камуфляжные джинсы в стиле банан 🤭" loading="lazy"><span class="badge">Джинсы</span></div>
+    <div class="body">
+      <h3>Шикарные камуфляжные джинсы в стиле банан 🤭</h3>
+      <p class="desc">Шикарные камуфляжные джинсы в стиле банан 🤭 Размер: 40,42,44,46,48,50</p>
+      <div class="bottom"><span class="price">3000 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Трикотаж" data-id="tg-13491" data-title="НОВИНКА ВЯЗАНЫЙ КОСТЮМ С СЕРДЕЧКАМИ С первого взгляда влюбляешься в сердечки, а после примерки — в свободную п" data-desc="НОВИНКА ВЯЗАНЫЙ КОСТЮМ С СЕРДЕЧКАМИ С первого взгляда влюбляешься в сердечки, а после примерки — в свободную п Размер: 42-50 единый Ткань: Кашемировая" data-price="2250">
+    <div class="photo"><img src="media/tg-13491/01.jpg" alt="НОВИНКА ВЯЗАНЫЙ КОСТЮМ С СЕРДЕЧКАМИ С первого взгляда влюбляешься в сердечки, а после примерки — в свободную п" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>НОВИНКА ВЯЗАНЫЙ КОСТЮМ С СЕРДЕЧКАМИ С первого взгляда влюбляешься в сердечки, а после примерки — в свободную п</h3>
+      <p class="desc">НОВИНКА ВЯЗАНЫЙ КОСТЮМ С СЕРДЕЧКАМИ С первого взгляда влюбляешься в сердечки, а после примерки — в свободную п Размер: 42-50 единый Ткань: Кашемировая…</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Одежда" data-id="tg-13487" data-title="НОВИНКА • ТРЕНД ЭТОЙ ЗИМЫ ДЛИННЫЙ ПУХОВИК — Тот самый пуховик, с которым зимний образ уже собран!" data-desc="НОВИНКА • ТРЕНД ЭТОЙ ЗИМЫ ДЛИННЫЙ ПУХОВИК — Тот самый пуховик, с которым зимний образ уже собран! Размер: ы: 42,44,46,48,50" data-price="4200">
+    <div class="photo"><img src="media/tg-13487/01.jpg" alt="НОВИНКА • ТРЕНД ЭТОЙ ЗИМЫ ДЛИННЫЙ ПУХОВИК — Тот самый пуховик, с которым зимний образ уже собран!" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>НОВИНКА • ТРЕНД ЭТОЙ ЗИМЫ ДЛИННЫЙ ПУХОВИК — Тот самый пуховик, с которым зимний образ уже собран!</h3>
+      <p class="desc">НОВИНКА • ТРЕНД ЭТОЙ ЗИМЫ ДЛИННЫЙ ПУХОВИК — Тот самый пуховик, с которым зимний образ уже собран! Размер: ы: 42,44,46,48,50</p>
+      <div class="bottom"><span class="price">4200 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Одежда" data-id="tg-13480" data-title="Утеплённые брючки" data-desc="Утеплённые брючки Размер: 42-46 One size Ткань: флис на велюре" data-price="3450">
+    <div class="photo"><img src="media/tg-13480/01.jpg" alt="Утеплённые брючки" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Утеплённые брючки</h3>
+      <p class="desc">Утеплённые брючки Размер: 42-46 One size Ткань: флис на велюре</p>
+      <div class="bottom"><span class="price">3450 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:0ms" data-cat="Одежда" data-id="tg-13477" data-title="Новинка 🅰 Стильные Кофты" data-desc="Новинка 🅰 Стильные Кофты Размер: ы: 42-48 единый" data-price="2250">
+    <div class="photo"><img src="media/tg-13477/01.jpg" alt="Новинка 🅰 Стильные Кофты" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Новинка 🅰 Стильные Кофты</h3>
+      <p class="desc">Новинка 🅰 Стильные Кофты Размер: ы: 42-48 единый</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Трикотаж" data-id="tg-13470" data-title="New collection 🔝🔝🔝 Костюм двойка Материал: Флис Двухсторонний" data-desc="New collection 🔝🔝🔝 Костюм двойка Материал: Флис Двухсторонний Размер: ы: S(42-44),M(46-48), L(52-54)" data-price="3000">
+    <div class="photo"><img src="media/tg-13470/01.jpg" alt="New collection 🔝🔝🔝 Костюм двойка Материал: Флис Двухсторонний" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>New collection 🔝🔝🔝 Костюм двойка Материал: Флис Двухсторонний</h3>
+      <p class="desc">New collection 🔝🔝🔝 Костюм двойка Материал: Флис Двухсторонний Размер: ы: S(42-44),M(46-48), L(52-54)</p>
+      <div class="bottom"><span class="price">3000 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Трикотаж" data-id="tg-13464" data-title="NEW COLLECTION Женский костюм двойка❤️ Материал: двухсторонний флис" data-desc="NEW COLLECTION Женский костюм двойка❤️ Материал: двухсторонний флис Размер: ы: 42,44,46,48,50,52,54" data-price="2850">
+    <div class="photo"><img src="media/tg-13464/01.jpg" alt="NEW COLLECTION Женский костюм двойка❤️ Материал: двухсторонний флис" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>NEW COLLECTION Женский костюм двойка❤️ Материал: двухсторонний флис</h3>
+      <p class="desc">NEW COLLECTION Женский костюм двойка❤️ Материал: двухсторонний флис Размер: ы: 42,44,46,48,50,52,54</p>
+      <div class="bottom"><span class="price">2850 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Одежда" data-id="tg-13458" data-title="Настоящий тренд наступающей осени - длинный, мягкий штаны с всякой качеством 🔥🔥" data-desc="Настоящий тренд наступающей осени - длинный, мягкий штаны с всякой качеством 🔥🔥 Размер: 42,44,46,48,50" data-price="1880">
+    <div class="photo"><img src="media/tg-13458/01.jpg" alt="Настоящий тренд наступающей осени - длинный, мягкий штаны с всякой качеством 🔥🔥" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Настоящий тренд наступающей осени - длинный, мягкий штаны с всякой качеством 🔥🔥</h3>
+      <p class="desc">Настоящий тренд наступающей осени - длинный, мягкий штаны с всякой качеством 🔥🔥 Размер: 42,44,46,48,50</p>
+      <div class="bottom"><span class="price">1880 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Толстовки" data-id="tg-13452" data-title="Теплый спортивный костюм тройка Комплект состоит из брюк, худи на молнии и жилета, что обеспечит вам тепло и у" data-desc="Теплый спортивный костюм тройка Комплект состоит из брюк, худи на молнии и жилета, что обеспечит вам тепло и у Размер: S(42-44),M(46-48)" data-price="6000">
+    <div class="photo"><img src="media/tg-13452/01.jpg" alt="Теплый спортивный костюм тройка Комплект состоит из брюк, худи на молнии и жилета, что обеспечит вам тепло и у" loading="lazy"><span class="badge">Толстовки</span></div>
+    <div class="body">
+      <h3>Теплый спортивный костюм тройка Комплект состоит из брюк, худи на молнии и жилета, что обеспечит вам тепло и у</h3>
+      <p class="desc">Теплый спортивный костюм тройка Комплект состоит из брюк, худи на молнии и жилета, что обеспечит вам тепло и у Размер: S(42-44),M(46-48)</p>
+      <div class="bottom"><span class="price">6000 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Одежда" data-id="tg-13446" data-title="Не упустите возможность приобрести эти великолепные женские штаны🔥" data-desc="Не упустите возможность приобрести эти великолепные женские штаны🔥 Размер: ы: 42,44,46,48,50,52,54 Ткань: двухнитка" data-price="2100">
+    <div class="photo"><img src="media/tg-13446/01.jpg" alt="Не упустите возможность приобрести эти великолепные женские штаны🔥" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Не упустите возможность приобрести эти великолепные женские штаны🔥</h3>
+      <p class="desc">Не упустите возможность приобрести эти великолепные женские штаны🔥 Размер: ы: 42,44,46,48,50,52,54 Ткань: двухнитка</p>
+      <div class="bottom"><span class="price">2100 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Одежда" data-id="tg-13441" data-title="New Collection Дубленка🧸 Материал: кожа" data-desc="New Collection Дубленка🧸 Материал: кожа Размер: 40,42,44,46,48,50" data-price="3750">
+    <div class="photo"><img src="media/tg-13441/01.jpg" alt="New Collection Дубленка🧸 Материал: кожа" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>New Collection Дубленка🧸 Материал: кожа</h3>
+      <p class="desc">New Collection Дубленка🧸 Материал: кожа Размер: 40,42,44,46,48,50</p>
+      <div class="bottom"><span class="price">3750 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Трикотаж" data-id="tg-13436" data-title="Костюм двойка 🥰" data-desc="Костюм двойка 🥰 Размер: S,M Ткань: Двухстронный флис" data-price="2850">
+    <div class="photo"><img src="media/tg-13436/01.jpg" alt="Костюм двойка 🥰" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Костюм двойка 🥰</h3>
+      <p class="desc">Костюм двойка 🥰 Размер: S,M Ткань: Двухстронный флис</p>
+      <div class="bottom"><span class="price">2850 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:0ms" data-cat="Одежда" data-id="tg-13430" data-title="Новогодний образ готов! Время готовиться к праздникам с блистательной двойкой из мини юбочки и топа с пайеткам" data-desc="Новогодний образ готов! Время готовиться к праздникам с блистательной двойкой из мини юбочки и топа с пайеткам Размер: S(42-44), M(46-48) Ткань: Велюр" data-price="3600">
+    <div class="photo"><img src="media/tg-13430/01.jpg" alt="Новогодний образ готов! Время готовиться к праздникам с блистательной двойкой из мини юбочки и топа с пайеткам" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Новогодний образ готов! Время готовиться к праздникам с блистательной двойкой из мини юбочки и топа с пайеткам</h3>
+      <p class="desc">Новогодний образ готов! Время готовиться к праздникам с блистательной двойкой из мини юбочки и топа с пайеткам Размер: S(42-44), M(46-48) Ткань: Велюр…</p>
+      <div class="bottom"><span class="price">3600 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Верхняя одежда" data-id="tg-13424" data-title="Новинка: роскошная куртка с пышной меховой отделкой — абсолютный хит сезона! 🖤" data-desc="Новинка: роскошная куртка с пышной меховой отделкой — абсолютный хит сезона! 🖤 Размер: ы: 42-44,46-48,50-62" data-price="5400">
+    <div class="photo"><img src="media/tg-13424/01.jpg" alt="Новинка: роскошная куртка с пышной меховой отделкой — абсолютный хит сезона! 🖤" loading="lazy"><span class="badge">Верхняя одежда</span></div>
+    <div class="body">
+      <h3>Новинка: роскошная куртка с пышной меховой отделкой — абсолютный хит сезона! 🖤</h3>
+      <p class="desc">Новинка: роскошная куртка с пышной меховой отделкой — абсолютный хит сезона! 🖤 Размер: ы: 42-44,46-48,50-62</p>
+      <div class="bottom"><span class="price">5400 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Трикотаж" data-id="tg-13416" data-title="ПОЛУЧИЛИ КУРТОК-ТРАНСФОРМЕР! 🔥 КУРТКА-ТРАНСФОРМЕР — 3 в 1! ✔️ Отстегивается капюшон ✔️ Отстегиваются рукава — " data-desc="ПОЛУЧИЛИ КУРТОК-ТРАНСФОРМЕР! 🔥 КУРТКА-ТРАНСФОРМЕР — 3 в 1! ✔️ Отстегивается капюшон ✔️ Отстегиваются рукава — Размер: 42,44,46,48,50" data-price="5550">
+    <div class="photo"><img src="media/tg-13416/01.jpg" alt="ПОЛУЧИЛИ КУРТОК-ТРАНСФОРМЕР! 🔥 КУРТКА-ТРАНСФОРМЕР — 3 в 1! ✔️ Отстегивается капюшон ✔️ Отстегиваются рукава — " loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>ПОЛУЧИЛИ КУРТОК-ТРАНСФОРМЕР! 🔥 КУРТКА-ТРАНСФОРМЕР — 3 в 1! ✔️ Отстегивается капюшон ✔️ Отстегиваются рукава — </h3>
+      <p class="desc">ПОЛУЧИЛИ КУРТОК-ТРАНСФОРМЕР! 🔥 КУРТКА-ТРАНСФОРМЕР — 3 в 1! ✔️ Отстегивается капюшон ✔️ Отстегиваются рукава — Размер: 42,44,46,48,50</p>
+      <div class="bottom"><span class="price">5550 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Трикотаж" data-id="tg-13410" data-title="Мужской вязаный свитер на полном замке Логотип вышивка 🪡" data-desc="Мужской вязаный свитер на полном замке Логотип вышивка 🪡 Размер: 46/50 единый" data-price="2400">
+    <div class="photo"><img src="media/tg-13410/01.jpg" alt="Мужской вязаный свитер на полном замке Логотип вышивка 🪡" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Мужской вязаный свитер на полном замке Логотип вышивка 🪡</h3>
+      <p class="desc">Мужской вязаный свитер на полном замке Логотип вышивка 🪡 Размер: 46/50 единый</p>
+      <div class="bottom"><span class="price">2400 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Трикотаж" data-id="tg-13403" data-title="ФЛИСОВЫЙ КОСТЮМ Невероятно тёплый, мягкий и комфортный♥️" data-desc="ФЛИСОВЫЙ КОСТЮМ Невероятно тёплый, мягкий и комфортный♥️ Размер: ы: (42-48) Единый" data-price="3300">
+    <div class="photo"><img src="media/tg-13403/01.jpg" alt="ФЛИСОВЫЙ КОСТЮМ Невероятно тёплый, мягкий и комфортный♥️" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>ФЛИСОВЫЙ КОСТЮМ Невероятно тёплый, мягкий и комфортный♥️</h3>
+      <p class="desc">ФЛИСОВЫЙ КОСТЮМ Невероятно тёплый, мягкий и комфортный♥️ Размер: ы: (42-48) Единый</p>
+      <div class="bottom"><span class="price">3300 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Одежда" data-id="tg-13399" data-title="Лосины бесшовные 😍" data-desc="Лосины бесшовные 😍 Размер: 42-54 единый" data-price="1500">
+    <div class="photo"><img src="media/tg-13399/01.jpg" alt="Лосины бесшовные 😍" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Лосины бесшовные 😍</h3>
+      <p class="desc">Лосины бесшовные 😍 Размер: 42-54 единый</p>
+      <div class="bottom"><span class="price">1500 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Толстовки" data-id="tg-13393" data-title="Женское худи оверсайз изготовленное из мягкого и приятного к телу материала с добавлением флиса🎀" data-desc="Женское худи оверсайз изготовленное из мягкого и приятного к телу материала с добавлением флиса🎀 Размер: 42-46 единый" data-price="2250">
+    <div class="photo"><img src="media/tg-13393/01.jpg" alt="Женское худи оверсайз изготовленное из мягкого и приятного к телу материала с добавлением флиса🎀" loading="lazy"><span class="badge">Толстовки</span></div>
+    <div class="body">
+      <h3>Женское худи оверсайз изготовленное из мягкого и приятного к телу материала с добавлением флиса🎀</h3>
+      <p class="desc">Женское худи оверсайз изготовленное из мягкого и приятного к телу материала с добавлением флиса🎀 Размер: 42-46 единый</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Одежда" data-id="tg-13384" data-title="Новая коллекция 😍 Кофточка" data-desc="Новая коллекция 😍 Кофточка Размер: Единий 42-48 Ткань: лапша" data-price="1650">
+    <div class="photo"><img src="media/tg-13384/01.jpg" alt="Новая коллекция 😍 Кофточка" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Новая коллекция 😍 Кофточка</h3>
+      <p class="desc">Новая коллекция 😍 Кофточка Размер: Единий 42-48 Ткань: лапша</p>
+      <div class="bottom"><span class="price">1650 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:0ms" data-cat="Платья" data-id="tg-13379" data-title="Идеальное новогоднее платье для предстоящих праздников в наличии 🎉🎉 Мерцающие пайетки придадут вашему облику о" data-desc="Идеальное новогоднее платье для предстоящих праздников в наличии 🎉🎉 Мерцающие пайетки придадут вашему облику о Размер: ы: S,M Ткань: Пайетка" data-price="2250">
+    <div class="photo"><img src="media/tg-13379/01.jpg" alt="Идеальное новогоднее платье для предстоящих праздников в наличии 🎉🎉 Мерцающие пайетки придадут вашему облику о" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>Идеальное новогоднее платье для предстоящих праздников в наличии 🎉🎉 Мерцающие пайетки придадут вашему облику о</h3>
+      <p class="desc">Идеальное новогоднее платье для предстоящих праздников в наличии 🎉🎉 Мерцающие пайетки придадут вашему облику о Размер: ы: S,M Ткань: Пайетка</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Платья" data-id="tg-13373" data-title="NEW COLLECTION🔝 Элегантное стильное бархатное платье из мягкой приятной ткани с натуральным стразами🥰" data-desc="NEW COLLECTION🔝 Элегантное стильное бархатное платье из мягкой приятной ткани с натуральным стразами🥰 Размер: ы : S,М Ткань: Королевский бархат" data-price="2180">
+    <div class="photo"><img src="media/tg-13373/01.jpg" alt="NEW COLLECTION🔝 Элегантное стильное бархатное платье из мягкой приятной ткани с натуральным стразами🥰" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>NEW COLLECTION🔝 Элегантное стильное бархатное платье из мягкой приятной ткани с натуральным стразами🥰</h3>
+      <p class="desc">NEW COLLECTION🔝 Элегантное стильное бархатное платье из мягкой приятной ткани с натуральным стразами🥰 Размер: ы : S,М Ткань: Королевский бархат</p>
+      <div class="bottom"><span class="price">2180 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Верхняя одежда" data-id="tg-13368" data-title="Демисезонная куртка-это тренд сезона! Выполнена из качественной ткани, поэтому подойдет всем, кто любит комфор" data-desc="Демисезонная куртка-это тренд сезона! Выполнена из качественной ткани, поэтому подойдет всем, кто любит комфор Размер: 44,46,48,50" data-price="2400">
+    <div class="photo"><img src="media/tg-13368/01.jpg" alt="Демисезонная куртка-это тренд сезона! Выполнена из качественной ткани, поэтому подойдет всем, кто любит комфор" loading="lazy"><span class="badge">Верхняя одежда</span></div>
+    <div class="body">
+      <h3>Демисезонная куртка-это тренд сезона! Выполнена из качественной ткани, поэтому подойдет всем, кто любит комфор</h3>
+      <p class="desc">Демисезонная куртка-это тренд сезона! Выполнена из качественной ткани, поэтому подойдет всем, кто любит комфор Размер: 44,46,48,50</p>
+      <div class="bottom"><span class="price">2400 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Футболки" data-id="tg-13364" data-title="Футболка с надписью PIZDEC🎀" data-desc="Футболка с надписью PIZDEC🎀 Размер: единый 42-48" data-price="980">
+    <div class="photo"><img src="media/tg-13364/01.jpg" alt="Футболка с надписью PIZDEC🎀" loading="lazy"><span class="badge">Футболки</span></div>
+    <div class="body">
+      <h3>Футболка с надписью PIZDEC🎀</h3>
+      <p class="desc">Футболка с надписью PIZDEC🎀 Размер: единый 42-48</p>
+      <div class="bottom"><span class="price">980 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Одежда" data-id="tg-13355" data-title="Дублёнка Вот это модель — все спрашивают! 😍 Материал: замша" data-desc="Дублёнка Вот это модель — все спрашивают! 😍 Материал: замша Размер: ы: 42,44,46,48,50" data-price="4800">
+    <div class="photo"><img src="media/tg-13355/01.jpg" alt="Дублёнка Вот это модель — все спрашивают! 😍 Материал: замша" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Дублёнка Вот это модель — все спрашивают! 😍 Материал: замша</h3>
+      <p class="desc">Дублёнка Вот это модель — все спрашивают! 😍 Материал: замша Размер: ы: 42,44,46,48,50</p>
+      <div class="bottom"><span class="price">4800 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Трикотаж" data-id="tg-13347" data-title="Однозначный хит сезона - вязанный костюм двойка премиального качества.❤️‍🔥" data-desc="Однозначный хит сезона - вязанный костюм двойка премиального качества.❤️‍🔥 Размер: ы: 40,42,44,46,48" data-price="4050">
+    <div class="photo"><img src="media/tg-13347/01.jpg" alt="Однозначный хит сезона - вязанный костюм двойка премиального качества.❤️‍🔥" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Однозначный хит сезона - вязанный костюм двойка премиального качества.❤️‍🔥</h3>
+      <p class="desc">Однозначный хит сезона - вязанный костюм двойка премиального качества.❤️‍🔥 Размер: ы: 40,42,44,46,48</p>
+      <div class="bottom"><span class="price">4050 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Платья" data-id="tg-13342" data-title="Классные вечерние платья ❤️‍🔥" data-desc="Классные вечерние платья ❤️‍🔥 Размер: S,M Ткань: бархатный -пайетка" data-price="2250">
+    <div class="photo"><img src="media/tg-13342/01.jpg" alt="Классные вечерние платья ❤️‍🔥" loading="lazy"><span class="badge">Платья</span></div>
+    <div class="body">
+      <h3>Классные вечерние платья ❤️‍🔥</h3>
+      <p class="desc">Классные вечерние платья ❤️‍🔥 Размер: S,M Ткань: бархатный -пайетка</p>
+      <div class="bottom"><span class="price">2250 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Трикотаж" data-id="tg-13333" data-title="Cozy Zip кардиган из шерсти 🧶 Объёмный шерстяной кардиган на молнии с мягкой фактурой и свободным кроем — уютн" data-desc="Cozy Zip кардиган из шерсти 🧶 Объёмный шерстяной кардиган на молнии с мягкой фактурой и свободным кроем — уютн Ткань: Шерсть" data-price="2700">
+    <div class="photo"><img src="media/tg-13333/01.jpg" alt="Cozy Zip кардиган из шерсти 🧶 Объёмный шерстяной кардиган на молнии с мягкой фактурой и свободным кроем — уютн" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>Cozy Zip кардиган из шерсти 🧶 Объёмный шерстяной кардиган на молнии с мягкой фактурой и свободным кроем — уютн</h3>
+      <p class="desc">Cozy Zip кардиган из шерсти 🧶 Объёмный шерстяной кардиган на молнии с мягкой фактурой и свободным кроем — уютн Ткань: Шерсть</p>
+      <div class="bottom"><span class="price">2700 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:0ms" data-cat="Одежда" data-id="tg-13330" data-title="Комбинезон🎀" data-desc="Комбинезон🎀 Размер: 42,44,46,48 Ткань: бамбук" data-price="2400">
+    <div class="photo"><img src="media/tg-13330/01.jpg" alt="Комбинезон🎀" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Комбинезон🎀</h3>
+      <p class="desc">Комбинезон🎀 Размер: 42,44,46,48 Ткань: бамбук</p>
+      <div class="bottom"><span class="price">2400 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:45ms" data-cat="Одежда" data-id="tg-13327" data-title="Такие красивые и уютные кофты в наличии 😍" data-desc="Такие красивые и уютные кофты в наличии 😍 Размер: 42,44,46,48,50,52" data-price="2100">
+    <div class="photo"><img src="media/tg-13327/01.jpg" alt="Такие красивые и уютные кофты в наличии 😍" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Такие красивые и уютные кофты в наличии 😍</h3>
+      <p class="desc">Такие красивые и уютные кофты в наличии 😍 Размер: 42,44,46,48,50,52</p>
+      <div class="bottom"><span class="price">2100 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:90ms" data-cat="Одежда" data-id="tg-13319" data-title="Лосины рубчик тёплые🤍" data-desc="Лосины рубчик тёплые🤍 Размер: 40,42,44,46,48" data-price="1280">
+    <div class="photo"><img src="media/tg-13319/01.jpg" alt="Лосины рубчик тёплые🤍" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Лосины рубчик тёплые🤍</h3>
+      <p class="desc">Лосины рубчик тёплые🤍 Размер: 40,42,44,46,48</p>
+      <div class="bottom"><span class="price">1280 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:135ms" data-cat="Джинсы" data-id="tg-13310" data-title="New 🤍😍 Стильные джинсы со стразами✔️ Те самые джинсы широкие с нереальным красивым цветом и модным стилем" data-desc="New 🤍😍 Стильные джинсы со стразами✔️ Те самые джинсы широкие с нереальным красивым цветом и модным стилем Размер: 40,42,44,46,48,50" data-price="2400">
+    <div class="photo"><img src="media/tg-13310/01.jpg" alt="New 🤍😍 Стильные джинсы со стразами✔️ Те самые джинсы широкие с нереальным красивым цветом и модным стилем" loading="lazy"><span class="badge">Джинсы</span></div>
+    <div class="body">
+      <h3>New 🤍😍 Стильные джинсы со стразами✔️ Те самые джинсы широкие с нереальным красивым цветом и модным стилем</h3>
+      <p class="desc">New 🤍😍 Стильные джинсы со стразами✔️ Те самые джинсы широкие с нереальным красивым цветом и модным стилем Размер: 40,42,44,46,48,50</p>
+      <div class="bottom"><span class="price">2400 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:180ms" data-cat="Трикотаж" data-id="tg-13303" data-title="New collection 🔝🔝🔝 КОСТЮМ, В КОТОРОМ СТИЛЬ И КОМФОРТ ИДЕАЛЬНО СОЧЕТАЮТСЯ!" data-desc="New collection 🔝🔝🔝 КОСТЮМ, В КОТОРОМ СТИЛЬ И КОМФОРТ ИДЕАЛЬНО СОЧЕТАЮТСЯ! Размер: 46,48,50,52,54-56 Ткань: двухсторонний флис" data-price="3000">
+    <div class="photo"><img src="media/tg-13303/01.jpg" alt="New collection 🔝🔝🔝 КОСТЮМ, В КОТОРОМ СТИЛЬ И КОМФОРТ ИДЕАЛЬНО СОЧЕТАЮТСЯ!" loading="lazy"><span class="badge">Трикотаж</span></div>
+    <div class="body">
+      <h3>New collection 🔝🔝🔝 КОСТЮМ, В КОТОРОМ СТИЛЬ И КОМФОРТ ИДЕАЛЬНО СОЧЕТАЮТСЯ!</h3>
+      <p class="desc">New collection 🔝🔝🔝 КОСТЮМ, В КОТОРОМ СТИЛЬ И КОМФОРТ ИДЕАЛЬНО СОЧЕТАЮТСЯ! Размер: 46,48,50,52,54-56 Ткань: двухсторонний флис</p>
+      <div class="bottom"><span class="price">3000 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:225ms" data-cat="Одежда" data-id="tg-13302" data-title="Ухххх что получили для Вас 😍😍🔥🔥" data-desc="Ухххх что получили для Вас 😍😍🔥🔥 Размер: С,М,Л" data-price="4800">
+    <div class="photo"><img src="media/tg-13302/01.jpg" alt="Ухххх что получили для Вас 😍😍🔥🔥" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Ухххх что получили для Вас 😍😍🔥🔥</h3>
+      <p class="desc">Ухххх что получили для Вас 😍😍🔥🔥 Размер: С,М,Л</p>
+      <div class="bottom"><span class="price">4800 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:270ms" data-cat="Одежда" data-id="tg-13293" data-title="Полузамки вязаный 🤔" data-desc="Полузамки вязаный 🤔 Размер: 42-52 единый" data-price="2100">
+    <div class="photo"><img src="media/tg-13293/01.jpg" alt="Полузамки вязаный 🤔" loading="lazy"><span class="badge">Одежда</span></div>
+    <div class="body">
+      <h3>Полузамки вязаный 🤔</h3>
+      <p class="desc">Полузамки вязаный 🤔 Размер: 42-52 единый</p>
+      <div class="bottom"><span class="price">2100 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article>
+<article class="card" style="transition-delay:315ms" data-cat="Джинсы" data-id="tg-13290" data-title="Стильные джинсы рванные Джинсы ТРУБЫ - нереально красивом оттенке и вдохновляющим стилем🌾" data-desc="Стильные джинсы рванные Джинсы ТРУБЫ - нереально красивом оттенке и вдохновляющим стилем🌾 Размер: 44,46,48,50" data-price="1800">
+    <div class="photo"><img src="media/tg-13290/01.jpg" alt="Стильные джинсы рванные Джинсы ТРУБЫ - нереально красивом оттенке и вдохновляющим стилем🌾" loading="lazy"><span class="badge">Джинсы</span></div>
+    <div class="body">
+      <h3>Стильные джинсы рванные Джинсы ТРУБЫ - нереально красивом оттенке и вдохновляющим стилем🌾</h3>
+      <p class="desc">Стильные джинсы рванные Джинсы ТРУБЫ - нереально красивом оттенке и вдохновляющим стилем🌾 Размер: 44,46,48,50</p>
+      <div class="bottom"><span class="price">1800 <small>₽</small></span>
+      <button class="order" type="button">Заказать →</button></div>
+    </div>
+  </article><div class="empty" id="empty" hidden>Ничего не нашлось. Попробуйте другой запрос или категорию.</div></div>
+</main>
+<section class="steps" id="how"><div class="inner">
+  <div class="step"><div class="n">01 / ВЫБОР</div><h3>Выберите товар</h3><p>Листайте каталог, смотрите фото, уточняйте размер и цвет в директ.</p></div>
+  <div class="step"><div class="n">02 / ЗАКАЗ</div><h3>Напишите в Telegram</h3><p>Кнопка «Заказать» подготовит сообщение с названием и ценой товара.</p></div>
+  <div class="step"><div class="n">03 / ДОСТАВКА</div><h3>Получите посылку</h3><p>Отправка от одной единицы, трек-номер и поддержка на всех этапах.</p></div>
+</div></section>
+<footer><img src="media/logo.svg" alt="Amora Shop"><div>Amora Shop · Одежда, которая подчёркивает вас</div>
+<div style="margin-top:8px">Заказ и вопросы: <a href="https://t.me/Neyropraktik_manager">@Neyropraktik_manager</a></div></footer>
+<button class="top" id="toTop" title="Наверх" aria-label="Вернуться наверх">↑</button>
+<div class="toast" id="toast">Готово</div>
+<dialog id="dlg"><h2>Оформление заказа</h2><p class="tag" id="pname" style="color:var(--muted);margin:0 0 8px"></p>
+<form method="dialog"><label for="fname">Ваше имя</label><input class="f" id="fname" autocomplete="name" required><label for="fphone">Телефон</label><input class="f" id="fphone" type="tel" autocomplete="tel" required>
+<label for="fqty">Количество</label><input class="f" id="fqty" type="number" min="1" value="1" inputmode="numeric">
+<div class="actions"><button class="cancel" value="cancel">Отмена</button><button class="go" id="go" value="default">Написать в Telegram</button></div></form></dialog>
+<script>
+var grid=document.getElementById('grid'),dlg=document.getElementById('dlg'),go=document.getElementById('go'),toast=document.getElementById('toast');
+var cardsArr=[].slice.call(grid.querySelectorAll('.card')),current=null,activeCat='all';
+var toastTimer;
+function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},2200)}
+function applyFilter(){
+  var q=document.getElementById('search').value.trim().toLowerCase(),shown=0;
+  cardsArr.forEach(function(c){
+    var ok=(activeCat==='all'||c.dataset.cat===activeCat)&&(!q||(c.dataset.title+' '+c.dataset.desc).toLowerCase().indexOf(q)>-1);
+    c.hidden=!ok;if(ok)shown++;
+  });
+  document.getElementById('empty').hidden=shown>0;
+}
+document.getElementById('filters').addEventListener('click',function(e){
+  var b=e.target.closest('.chip');if(!b)return;
+  [].forEach.call(this.querySelectorAll('.chip'),function(x){x.classList.remove('active')});
+  b.classList.add('active');activeCat=b.dataset.cat;applyFilter();
+  notify(b.textContent.trim()+': показано '+cardsArr.filter(function(c){return !c.hidden}).length);
+});
+document.getElementById('search').addEventListener('input',applyFilter);
+grid.addEventListener('click',function(e){
+  var btn=e.target.closest('.order');if(!btn)return;
+  current=btn.closest('.card');
+  document.getElementById('pname').textContent=current.dataset.title+' — '+current.dataset.price+' ₽';
+  dlg.showModal();
+});
+go.addEventListener('click',function(){
+  if(!current)return;
+  var text='Здравствуйте! Хочу заказать: '+current.dataset.title+' ('+current.dataset.price+' ₽). Количество: '+document.getElementById('fqty').value+'. Имя: '+document.getElementById('fname').value+'. Телефон: '+document.getElementById('fphone').value;
+  window.open('https://t.me/Neyropraktik_manager?text='+encodeURIComponent(text),'_blank');notify('Открываем Telegram…');
+});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08});
+  cardsArr.forEach(function(c){io.observe(c)});
+}else{cardsArr.forEach(function(c){c.classList.add('in')})}
+var bar=document.getElementById('progress'),up=document.getElementById('toTop');
+function onScroll(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  bar.style.width=(h>0?window.scrollY/h*100:0)+'%';
+  up.classList.toggle('show',window.scrollY>500);
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+up.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+</script></body></html>
